@@ -1,0 +1,18 @@
+
+# Security credentials
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+*.p12
+*.pfx
+*.db
+*.db-*
+aegis-pki/
+.env
+
+# Python files
+__pycache__/
+*.pyc
+.venv/
