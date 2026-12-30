@@ -16,3 +16,24 @@ aegis-pki/
 __pycache__/
 *.pyc
 .venv/
+
+# AEGIS confidential files
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+aegis-pki/
+.env
+
+# Python cache and distribution files
+__pycache__/
+*.pyc
+.venv/
+*.zip

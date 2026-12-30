@@ -1,25 +1,34 @@
 from presence import authenticate_and_record
+from usb_alerts import record_usb_event
+from exam_control import get_exam_state
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+
 import ssl
 import json
 import hashlib
+import sqlite3
 
 HOST = "192.168.112.1"
 PORT = 8000
 PKI = Path.home() / "aegis-pki"
 
-certificate = (PKI / "device.crt").read_text()
-der = ssl.PEM_cert_to_DER_cert(certificate)
-
-REGISTERED_DEVICES = {
-    hashlib.sha256(der).hexdigest(): "LAB-PC-001"
-}
 
 class AegisServer(BaseHTTPRequestHandler):
 
+    def send_json(self, status, data):
+
+        response = json.dumps(data).encode()
+
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(response)))
+        self.end_headers()
+        self.wfile.write(response)
+
     def do_POST(self):
-        if self.path != "/connect":
+
+        if self.path not in ["/connect", "/events/usb", "/exam/policy"]:
             self.send_error(404)
             return
 
@@ -53,23 +62,40 @@ class AegisServer(BaseHTTPRequestHandler):
             self.send_error(400)
             return
 
+        if self.path == "/exam/policy":
+            self.send_json(200, get_exam_state(device_id))
+            return
+
+        if self.path == "/events/usb":
+
+            try:
+                inserted = record_usb_event(device_id, data)
+
+            except (ValueError, TypeError):
+                self.send_error(400, "Invalid USB event")
+                return
+
+            except sqlite3.Error:
+                self.send_error(500, "Event storage failed")
+                return
+
+            self.send_json(200, {
+                "status": "recorded" if inserted else "duplicate",
+                "device_id": device_id
+            })
+            return
+
         print("\n--- AUTHENTICATED DEVICE ---")
         print("Device ID:", device_id)
         print("Hostname:", data.get("hostname"))
         print("OS:", data.get("os"))
         print("TLS:", self.connection.version())
-        print("Authentication: SUCCESS")
 
-        response = json.dumps({
+        self.send_json(200, {
             "status": "authenticated",
             "device_id": device_id
-        }).encode()
+        })
 
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(response)))
-        self.end_headers()
-        self.wfile.write(response)
 
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.minimum_version = ssl.TLSVersion.TLSv1_2
@@ -83,6 +109,7 @@ context.load_verify_locations(str(PKI / "ca.crt"))
 context.verify_mode = ssl.CERT_REQUIRED
 
 server = HTTPServer((HOST, PORT), AegisServer)
+
 server.socket = context.wrap_socket(
     server.socket, server_side=True
 )
@@ -90,5 +117,6 @@ server.socket = context.wrap_socket(
 print("AEGIS Secure Teacher Server Started")
 print(f"Listening on https://{HOST}:{PORT}")
 print("Mutual TLS authentication enabled")
+print("USB event receiver enabled")
 
 server.serve_forever()
