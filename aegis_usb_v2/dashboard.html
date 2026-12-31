@@ -3,152 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AEGIS · USB test console</title>
+<title>AEGIS Exam Administration</title>
 <style>
-:root{--bg:#f3f6fa;--card:#fff;--ink:#162436;--muted:#637086;--line:#dfe6ef;--nav:#101c2d;--blue:#265dcc;--green:#0a7856;--amber:#9a5c08;--red:#b1373d;--radius:14px;--shadow:0 2px 12px #17274408}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select,input{min-height:38px}button{cursor:pointer;border:0;border-radius:8px;font-weight:650;padding:9px 15px}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #75a2ff;outline-offset:2px}.primary{background:var(--blue);color:white}.secondary{background:#edf2f9;color:#21334c;border:1px solid #dce5f2}.danger{background:#fff1f1;color:var(--red);border:1px solid #f0ccd0}.small{min-height:30px;padding:5px 10px;font-size:12px}.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#c6d1df;padding:25px 18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:white;font-size:22px;letter-spacing:.06em}.mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#285ac4;color:#fff;font-size:22px;letter-spacing:0}.subtitle{font-size:11px;color:#9bacc1;letter-spacing:.04em;margin:6px 0 30px}.sidebar a{display:block;color:#c6d1df;text-decoration:none;padding:11px 12px;border-radius:8px;margin:4px 0;font-weight:550}.sidebar a:hover,.sidebar a:focus{background:#24364f;color:#fff}.navlabel{color:#7e93ae;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;margin:20px 12px 7px}.sidefoot{position:absolute;bottom:24px;left:18px;right:18px;font-size:12px;color:#a4b3c6;border-top:1px solid #2a3950;padding-top:15px}main{max-width:1500px;margin:0 auto;width:100%;padding:30px 32px 46px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.035em;line-height:1.25}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:14px}p.sub{color:var(--muted);margin-top:5px;font-size:13px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.live{display:inline-flex;align-items:center;gap:7px;color:#0a7856;font-size:12px;font-weight:650}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#16a373}.live.error{color:var(--red)}.live.error:before{background:var(--red)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.metric,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric{padding:15px 16px}.metric-label{color:var(--muted);font-size:12px;font-weight:600}.metric strong{display:block;font-size:29px;line-height:1.2;margin-top:7px;letter-spacing:-.03em}.metric small{display:block;color:var(--muted);font-size:11px;margin-top:5px;white-space:normal}.panel{padding:18px;margin-bottom:17px;scroll-margin-top:15px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:15px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;font-size:12px;font-weight:650}select,input[type=search]{width:100%;padding:9px 10px;border:1px solid #cbd6e3;border-radius:8px;background:white;color:var(--ink)}.formgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.policy-preview{background:#f7faff;border:1px solid #dfebfd;border-radius:10px;padding:13px 15px;margin:0 0 14px;color:#2c4569;font-size:12px}.policy-preview strong{color:#234170;font-size:13px}.policy-preview p{margin-top:4px}.warn{background:#fffaed;border-color:#f3e0ad;color:#815612}.warn strong{color:#815612}.footer-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted)}.badge{display:inline-block;border-radius:6px;padding:3px 7px;white-space:normal;line-height:1.4;font-size:11px;font-weight:650;background:#eff2f6;color:#536379}.badge.green{background:#e6f5ee;color:var(--green)}.badge.amber{background:#fff2d9;color:var(--amber)}.badge.red{background:#fdebed;color:var(--red)}.badge.blue{background:#e7efff;color:#2454af}.scroll{overflow:auto;max-height:490px}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:570px}th{font-weight:650;font-size:11px;color:var(--muted);letter-spacing:.015em;background:#f8fafc;padding:10px;position:sticky;top:0;z-index:1}td{padding:11px 10px;border-bottom:1px solid #e8edf3;vertical-align:top}tr:last-child td{border-bottom:0}td strong{font-size:13px}.nowrap{white-space:nowrap}.devcheck{min-height:unset;height:16px;width:16px;accent-color:var(--blue)}.device-name{font-weight:700;line-height:1.3;overflow-wrap:anywhere}.secondary-text{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.empty{padding:23px 10px;color:var(--muted);text-align:center;background:#f9fbfd;border-radius:8px}.session{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.session:last-child{margin-bottom:0}.session-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.session-id{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.session-detail{font-size:12px;margin-top:7px;color:#455469;overflow-wrap:anywhere}.status-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters select{width:150px}.filters input{width:205px}.checkrow{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;border-bottom:1px solid #e7edf3;padding:10px 0}.checkrow:last-child{border-bottom:0}.checkrow select{font-size:12px}.checktitle{font-size:13px;font-weight:550}.progress{height:7px;background:#e6edf4;border-radius:4px;overflow:hidden;margin-top:9px}.progress span{display:block;width:0;height:100%;background:#228765;transition:width .2s}.toast{position:fixed;right:24px;bottom:24px;max-width:min(460px,calc(100vw - 48px));padding:14px 16px;border-radius:10px;background:#163751;color:white;box-shadow:0 10px 30px #16243625;z-index:5;display:none;overflow-wrap:anywhere}.toast.error{background:#9a2f39}.global-note{margin:-4px 0 17px;padding:11px 13px;background:#fff9e7;color:#72501d;border:1px solid #efdfa7;border-radius:9px;font-size:12px}.status-bottom{font-size:11px;color:var(--muted);padding-top:5px}.section-link{font-size:12px;color:var(--blue);text-decoration:none}.muted{color:var(--muted)}.actionrow{display:flex;gap:6px;flex-wrap:wrap}
-@media(max-width:1100px){.shell{grid-template-columns:180px minmax(0,1fr)}main{padding:22px 20px}.formgrid{grid-template-columns:1fr 1fr}.formgrid .field:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.shell{display:block}.sidebar{position:relative;height:auto;padding:14px 16px}.sidebar .subtitle,.navlabel,.sidefoot{display:none}.sidebar nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}.sidebar a{white-space:nowrap;padding:6px 9px;font-size:12px}.brand{font-size:19px}.mark{width:30px;height:30px}main{padding:16px 12px}.top{flex-direction:column}h1{font-size:24px}.cards{gap:8px}.metric{padding:13px}.metric strong{font-size:25px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.formgrid .field:last-child{grid-column:auto}.panel-head{flex-wrap:wrap}.checkrow{grid-template-columns:1fr 112px}.session{flex-wrap:wrap}.filters input{width:150px}.filters select{width:130px}}
+:root{--ink:#172534;--blue:#254b72;--nav:#142f4b;--line:#a9b6c3;--paper:#fff;--grey:#e8ebee;--muted:#62717f;--sel:#dce9f5;--green:#1e6444;--red:#9d2929;--amber:#825817}
+*{box-sizing:border-box}body{margin:0;background:#d8dee4;color:var(--ink);font:13px/1.4 "Segoe UI",Tahoma,Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{min-height:29px;border:1px solid #8494a4;border-bottom-color:#657889;background:linear-gradient(#fff,#dce2e8);padding:4px 11px;cursor:pointer;border-radius:2px;font-weight:600}button:hover:not(:disabled){background:#dcecf9;border-color:#527fa5}button:active:not(:disabled){background:#cbd8e4}button.primary{background:linear-gradient(#46749e,#2e5278);color:white;border-color:#264866}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2374b7;outline-offset:1px}input[type=search],select{border:1px solid #9aaab9;background:white;min-height:29px;padding:4px 7px;border-radius:1px;min-width:0}input[type=checkbox]{accent-color:#2e5c82;width:15px;height:15px;margin:0;vertical-align:middle}h1,h2,h3,p{margin:0}h2{font-size:16px;letter-spacing:-.01em}h3{font-size:13px}small,.muted{color:var(--muted);font-size:12px}.titlebar{background:var(--nav);color:white;padding:11px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #7291ad}.brand{display:flex;gap:12px;align-items:center}.mark{width:31px;height:34px;display:grid;place-items:center;border:1px solid #9fb4c5;background:#224b6d;color:white;font:700 18px Georgia,serif}.titlebar h1{font-size:20px;font-weight:650;line-height:1.15}.titlebar small{color:#bed0de;font-size:11px;letter-spacing:.025em}.title-right{font-size:12px;color:#e1e8f0;text-align:right}.menu{background:#f3f5f7;border-bottom:1px solid #8899aa;padding:0 15px;display:flex;align-items:stretch;gap:1px;overflow:auto}.menu button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 15px;background:none;white-space:nowrap;color:#30485d;font-weight:600}.menu button.active{background:#fff;border-bottom-color:#2b5c83;color:#183c5b}.menu .push{margin-left:auto}.workspace{max-width:1700px;margin:auto;padding:13px 15px 58px}.notice{padding:8px 11px;background:#fff6dc;border:1px solid #c9ab64;margin-bottom:10px}.status-strip{position:fixed;bottom:0;left:0;right:0;display:flex;gap:0;flex-wrap:wrap;background:#e6eaef;border-top:1px solid #9aabba;padding:5px 13px;z-index:5;font-size:11px;color:#35495b}.status-strip span{padding:2px 12px;border-right:1px solid #b0bcc8}.status-strip span:first-child{padding-left:0}.summary{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));border:1px solid var(--line);background:#f5f7f9;margin-bottom:11px}.summary div{padding:9px 13px;border-right:1px solid var(--line);min-width:0}.summary div:last-child{border:0}.summary strong{font-size:23px;display:block;line-height:1.25;font-weight:650;letter-spacing:-.025em}.summary span{font-size:11px;color:#43596e}.panel{background:var(--paper);border:1px solid var(--line);margin-bottom:11px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#e7edf2;border-bottom:1px solid var(--line);padding:9px 12px}.panel-head h2{font-size:14px;color:#203c55}.inside{padding:12px}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 10px;background:#f5f7f9}.toolbar .end{margin-left:auto}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:600}.formgrid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-bottom:10px}.formnote{background:#f0f4f7;border:1px solid #c4cfd9;padding:8px;margin:8px 0;color:#354e63}.formnote.warn{background:#fff7e2;color:#705019;border-color:#d6bd82}.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:11px;align-items:start}.table-wrap{overflow:auto;max-height:490px;min-height:120px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;text-align:left;white-space:normal;min-width:650px}thead th{position:sticky;top:0;z-index:1;background:linear-gradient(#f9fafb,#dce3e9);padding:7px 8px;color:#314557;border-bottom:1px solid #9babb9;border-right:1px solid #bac5cf;font-weight:600;white-space:nowrap}tbody td{padding:7px 8px;border-bottom:1px solid #d8e0e7;border-right:1px solid #e3e8ed;vertical-align:top}tbody tr:nth-child(even){background:#f5f7f9}tbody tr:hover{background:#eaf2f9}tbody tr.selected{background:#dce9f5}td:last-child,th:last-child{border-right:0}.mono{font-family:Consolas,"Courier New",monospace;font-size:12px;overflow-wrap:anywhere}.dot{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px;border:1px solid currentColor;background:currentColor}.ok{color:var(--green)}.bad{color:var(--red)}.warning{color:var(--amber)}.neutral{color:#576778}.blue{color:#285b8a}.status{font-weight:600;white-space:nowrap}.subline{display:block;font-size:11px;color:#63717d;margin-top:2px;overflow-wrap:anywhere}.empty{text-align:center;color:#657586;padding:25px!important}.panel-foot{padding:7px 10px;border-top:1px solid var(--line);color:#566575;background:#f5f7f9;font-size:12px}.btnrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bt-grid{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:11px;align-items:start}.bt-controls .inside{display:grid;gap:10px}.bt-controls button{width:100%;text-align:left}.bt-controls .sectionrule{border-top:1px solid #cbd5df;padding-top:10px}.details{display:grid;grid-template-columns:96px 1fr;gap:7px 9px;margin:0;font-size:12px}.details dt{color:#52677a}.details dd{margin:0;overflow-wrap:anywhere;white-space:normal}.details pre{margin:0;white-space:pre-wrap;font:12px/1.4 "Segoe UI",Tahoma,sans-serif}.flag{border-left:3px solid #b38c42;padding:6px 9px;background:#fff7df;font-size:12px;color:#795b24}.log-table{min-width:560px}.checkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dce3e8;padding:7px 0}.checkrow select{min-width:105px}.toast{position:fixed;bottom:34px;right:15px;z-index:6;display:none;max-width:min(480px,calc(100vw - 30px));background:#e6f1fa;border:1px solid #6185a4;box-shadow:2px 4px 10px #132f4b38;padding:11px 14px;color:#183954}.toast.error{background:#fae8e8;color:#8b2929;border-color:#b96b6b}.tag{font-size:11px;border:1px solid #aab7c2;background:#f5f7f9;padding:2px 5px;white-space:nowrap}.page[hidden],[hidden]{display:none!important}.session-text{max-width:220px}.progress{height:5px;background:#e2e8ed;margin:8px 0}.progress i{display:block;height:100%;background:#326b91}.section-caption{font-size:12px;color:#53677a;margin:4px 0 8px}.radio-label{font-weight:600}
+@media(max-width:1050px){.split,.bt-grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.bt-controls .inside{grid-template-columns:1fr 1fr}.bt-controls .sectionrule{border:0;padding-top:0}}
+@media(max-width:650px){.workspace{padding:9px 8px 64px}.titlebar{padding:10px}.titlebar h1{font-size:16px}.title-right{display:none}.menu{padding:0 5px}.menu button{padding:10px}.summary{grid-template-columns:repeat(2,1fr)}.summary div{border-bottom:1px solid var(--line)}.formgrid,.bt-controls .inside{grid-template-columns:1fr}.toolbar .end{margin-left:0}.status-strip{font-size:10px;padding:4px 8px}.status-strip span{padding:2px 5px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar">
-  <div class="brand"><span class="mark">A</span>AEGIS</div>
-  <div class="subtitle">USB SECURITY · TEST CONSOLE</div>
-  <nav>
-    <div class="navlabel">Workspace</div>
-    <a href="#overview">Overview</a>
-    <a href="#configuration">Exam setup</a>
-    <a href="#devices">Device registry</a>
-    <a href="#sessions">Exam sessions</a>
-    <a href="#events">USB events</a>
-    <a href="#tests">Test checklist</a>
-  </nav>
-  <div class="sidefoot">Local teacher console<br>USB v2 · Windows pilot</div>
-</aside>
-<main id="overview">
-  <header class="top">
-    <div><h1>USB security testing</h1><p class="sub">Control exam sessions, observe authenticated devices, and verify storage restrictions.</p></div>
-    <div class="tools"><span id="live" class="live">Connecting</span><button id="refresh" class="secondary">Refresh</button></div>
-  </header>
-  <div id="globalNote" class="global-note" hidden></div>
-  <div class="cards">
-    <div class="metric"><span class="metric-label">Registered computers</span><strong id="registered">—</strong><small>Certificate registry</small></div>
-    <div class="metric"><span class="metric-label">Online computers</span><strong id="online">—</strong><small>Heartbeat within 20 seconds</small></div>
-    <div class="metric"><span class="metric-label">Active examinations</span><strong id="active">—</strong><small>Unique active sessions</small></div>
-    <div class="metric"><span class="metric-label">USB events</span><strong id="eventCount">—</strong><small>Latest 150 records</small></div>
-  </div>
-
-  <section class="panel" id="configuration">
-    <div class="panel-head"><div><h2>Exam configuration</h2><p class="sub">Select the lab profile and target computers. No local settings change until you start an exam.</p></div></div>
-    <div class="formgrid">
-      <label class="field">Department<select id="department" aria-label="Department"></select></label>
-      <label class="field">Laboratory subject<select id="subject" aria-label="Laboratory subject"></select></label>
-      <label class="field">Exam mode<select id="mode"><option value="closed-book">Closed-book</option><option value="restricted-internet">Restricted internet</option><option value="open-internet">Open internet</option></select></label>
-    </div>
-    <div id="policy" class="policy-preview"></div>
-    <div class="footer-actions">
-      <div><strong id="selectedCount">0 devices selected</strong><div class="hint">Choose computers in the device registry below.</div></div>
-      <button id="start" class="primary" disabled>Start exam</button>
-    </div>
-  </section>
-
-  <section class="panel" id="devices">
-    <div class="panel-head"><div><h2>Device registry</h2><p class="sub">Authorization, connection, and current policy report.</p></div><button class="secondary small" id="selectAvailable">Select online</button></div>
-    <div class="scroll"><table><thead><tr><th>Target</th><th>Computer</th><th>Connection</th><th>Exam report</th><th>Authorization</th></tr></thead><tbody id="devicesBody"></tbody></table></div>
-    <p class="status-bottom">Configuration acknowledgement is not proof of physical USB access denial. Revocation blocks remote commands, including release, until access is restored.</p>
-  </section>
-
-  <section class="panel" id="sessions">
-    <div class="panel-head"><div><h2>Exam sessions</h2><p class="sub">End a session explicitly and wait for each selected computer to acknowledge release.</p></div></div>
-    <div id="sessionList"></div>
-  </section>
-
-  <section class="panel" id="events">
-    <div class="panel-head"><div><h2>USB event log</h2><p class="sub">Authenticated events received by the v2 teacher server.</p></div>
-      <div class="filters"><select id="eventDevice" aria-label="Filter by device"><option value="">All computers</option></select><input id="eventSearch" type="search" placeholder="Find device or event" aria-label="Search events"></div>
-    </div>
-    <div class="scroll"><table><thead><tr><th>Detected / received</th><th>Computer</th><th>Peripheral &amp; event</th><th>Policy decision</th><th>Enforcement</th></tr></thead><tbody id="eventsBody"></tbody></table></div>
-    <p class="status-bottom">Insertion is a security event, not proof of copying or misconduct. Detection timestamp is agent-reported.</p>
-  </section>
-
-  <section class="panel" id="tests">
-    <div class="panel-head"><div><h2>Manual verification checklist</h2><p class="sub">Record actual observations. These controls do not run hardware tests automatically.</p></div><div class="actionrow"><button class="secondary small" id="export">Export results</button><button class="secondary small" id="resetTests">Reset</button></div></div>
-    <div class="status-line"><strong id="testProgress">0 tested</strong><span id="testTotals" class="hint"></span></div>
-    <div class="progress"><span id="progressBar"></span></div>
-    <div id="checklist"></div>
-  </section>
-  <div class="status-bottom" id="lastRefresh">Waiting for local database…</div>
-</main>
+<header class="titlebar"><div class="brand"><div class="mark">A</div><div><h1>AEGIS Exam Administration</h1><small>LAN, USB &amp; Bluetooth · Teacher console</small></div></div><div class="title-right">LOCAL CONTROL STATION<br><span>Windows pilot</span></div></header>
+<nav class="menu" aria-label="Workspace">
+<button data-page="overview" class="active">Exam setup &amp; devices</button><button data-page="bluetooth">Bluetooth control</button><button data-page="lan">LAN security</button><button data-page="recovery">A08 connectivity &amp; recovery</button><button data-page="connections">LAN &amp; USB inventory</button><button data-page="sessions">Exam sessions</button><button data-page="events">USB events</button><button data-page="tests">Test checklist</button><button id="refresh" class="push">Refresh</button>
+</nav>
+<main class="workspace">
+<div id="globalNote" class="notice" hidden></div>
+<div class="summary">
+<div><strong id="registered">—</strong><span>Registered computers</span></div><div><strong id="online">—</strong><span>Online (heartbeat / legacy)</span></div><div><strong id="active">—</strong><span>Active exams</span></div><div><strong id="btAck">—</strong><span>Bluetooth lockdown acknowledged</span></div><div><strong id="btReview">—</strong><span>Bluetooth pending / review</span></div><div><strong id="lanAck">—</strong><span>LAN rules read back</span></div><div><strong id="lanReview">—</strong><span>LAN pending / review</span></div>
 </div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<section class="page" id="page-overview">
+<div class="panel">
+<div class="panel-head"><h2>Start examination</h2><span id="selectedCount" class="tag">0 selected</span></div>
+<div class="inside">
+<div class="formgrid"><label class="field">Department<select id="department"></select></label><label class="field">Laboratory subject<select id="subject"></select></label><label class="field">Exam mode<select id="mode"><option value="closed-book">Closed-book</option><option value="restricted-internet">Restricted internet</option><option value="open-internet">Open internet</option></select></label></div>
+<div id="policy" class="formnote"></div><div class="btnrow"><button class="primary" id="start" disabled>Start exam on selected computers</button><span class="muted">USB and Bluetooth restrictions plus LAN rules based on exam mode. All enforcement agents and A08 heartbeat must be running.</span></div>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>Device registry</h2><span class="muted">Certificate-authorized computers</span></div>
+<div class="toolbar"><button id="selectAvailable">Select all online eligible</button><button id="clearSelection">Clear selection</button><label class="end">Search <input type="search" id="deviceSearch" placeholder="Computer ID"></label></div>
+<div class="table-wrap"><table><thead><tr><th>Select</th><th>Computer</th><th>Connection</th><th>USB / exam report</th><th>Bluetooth report</th><th>LAN report</th><th>Authorization</th></tr></thead><tbody id="devicesBody"></tbody></table></div>
+<div class="panel-foot">USB configuration reports require physical access testing. Bluetooth reports confirm adapter state, not every radio-level operation. LAN readback is configuration, not proof of blocked packets. Revoked devices cannot receive release commands.</div>
+</div>
+</section>
+
+<section class="page" id="page-bluetooth" hidden>
+<div class="bt-grid">
+<div>
+<div class="panel">
+<div class="panel-head"><h2>Bluetooth — active examination</h2><span id="btSelectedCount" class="tag">0 selected</span></div>
+<div class="toolbar"><label>Exam <select id="btSession" aria-label="Choose active exam"></select></label><label class="end">Search <input type="search" id="btSearch" placeholder="Computer ID"></label></div>
+<div class="toolbar"><button id="btAll">Select all in exam</button><button id="btNone">Clear selection</button><span class="muted" id="btScope"></span></div>
+<div class="table-wrap"><table><thead><tr><th>Select</th><th>Computer</th><th>Requested policy</th><th>Adapter readback</th><th>Acknowledgement</th><th>Last report</th></tr></thead><tbody id="btBody"></tbody></table></div>
+<div class="panel-foot">Click a computer ID for details. An offline or stale agent is not counted as verified. New permission changes require a matching report.</div>
+</div>
+<div class="panel"><div class="panel-head"><h2>Bluetooth permission and agent audit</h2><span class="muted">Latest 150 records</span></div>
+<div class="toolbar"><label>Filter <input id="auditSearch" type="search" placeholder="Computer, event or detail"></label><button id="auditAll">Clear filter</button></div>
+<div class="table-wrap"><table class="log-table"><thead><tr><th>Time</th><th>Computer</th><th>Action</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div></div>
+</div>
+<aside>
+<div class="panel bt-controls"><div class="panel-head"><h2>Permission commands</h2></div><div class="inside">
+<p id="btTarget" class="muted">Select computers in the table.</p>
+<button class="primary" id="btBlock">Block Bluetooth</button>
+<div class="sectionrule"><label class="field">Pairing / open access duration<select id="duration"><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180" selected>180 seconds</option></select></label><button id="btVerify" style="margin-top:6px">Prepare device verification</button><button class="danger" id="btAllow" style="margin-top:6px">Open general Bluetooth (temporary)</button></div>
+<div class="flag">Pairing and test windows temporarily enable the radio. Supervised access monitors the selected endpoint but cannot guarantee that other Bluetooth profiles are isolated.</div>
+<div class="sectionrule">
+<h3>Verify a custom peripheral</h3>
+<p id="focusLabel" class="muted">Click a computer ID on the left.</p>
+<label class="field" style="margin-top:6px">Connected Bluetooth device<select id="peripheral" style="width:100%"></select></label>
+<label class="field" style="margin-top:6px">Peripheral type<select id="kind"><option value="mouse">Mouse</option><option value="keyboard">Keyboard</option><option value="earbuds">Earbuds / audio</option></select></label>
+<button class="primary" id="btChallenge" style="margin-top:6px">Launch verification on student PC</button>
+<p class="formnote" id="challengeStatus">No verification result.</p>
+<label class="field">Monitored access duration<select id="approvalDuration"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option></select></label>
+<button id="btApprove" style="margin-top:6px">Approve verified device (monitored)</button>
+</div>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>Computer details</h2></div><div id="btDetails" class="inside"><p class="muted">Select a computer to inspect its policy, revision and latest report.</p></div></div>
+</aside>
+</div></section>
+
+<section class="page" id="page-lan" hidden>
+<div class="bt-grid">
+<div>
+<div class="panel"><div class="panel-head"><h2>LAN security — examination policies</h2><span id="lanSelectedCount" class="tag">0 selected</span></div>
+<div class="toolbar"><label>Exam <select id="lanSession"></select></label><label class="end">Search <input type="search" id="lanSearch" placeholder="Computer ID"></label></div>
+<div class="toolbar"><button id="lanAll">Select all in exam</button><button id="lanNone">Clear selection</button><span id="lanScope" class="muted"></span></div>
+<div class="table-wrap"><table><thead><tr><th>Select</th><th>Computer</th><th>Requested policy</th><th>Firewall readback</th><th>TCP review</th><th>Last report</th></tr></thead><tbody id="lanBody"></tbody></table></div>
+<div class="panel-foot">Click a computer ID for details. Acknowledgement means AEGIS-owned rules match effective and persistent policy; actual traffic testing is still required.</div></div>
+<div class="panel"><div class="panel-head"><h2>Network audit</h2><span class="muted">Latest 200 records</span></div><div class="toolbar"><label>Search <input type="search" id="lanAuditSearch" placeholder="Computer or action"></label></div><div class="table-wrap"><table class="log-table"><thead><tr><th>Time</th><th>Computer</th><th>Action</th><th>Detail</th></tr></thead><tbody id="lanAuditBody"></tbody></table></div></div>
+</div>
+<aside>
+<div class="panel bt-controls"><div class="panel-head"><h2>Network policy</h2></div><div class="inside">
+<p id="lanTarget" class="muted">Select one or more computers.</p>
+<label class="field">Policy mode<select id="lanMode"><option value="CLOSED_BOOK">Closed-book — teacher only</option><option value="RESTRICTED_INTERNET">Restricted — trusted IP addresses</option><option value="OPEN_INTERNET">Open internet — limit local peers</option><option value="MONITOR">Monitor only — remove AEGIS rules</option></select></label>
+<label class="field">Trusted host IPs (one per line; max 16)<textarea id="lanTrusted" rows="4" style="resize:vertical;width:100%;font:inherit;padding:6px;border:1px solid #9aaab9" placeholder="192.168.112.10"></textarea></label>
+<p id="lanModeHelp" class="formnote"></p>
+<button id="lanApply" class="primary">Apply network policy to selected</button>
+<div class="flag">Teacher IP and loopback are exempt. Additional trusted IPs are exempt on all ports. Private DHCP/DNS may need trusted hosts or stable static addressing. Do not apply closed-book to a production teacher PC.</div>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>Computer network details</h2></div><div id="lanDetails" class="inside"><p class="muted">Choose a computer.</p></div></div>
+</aside>
+</div>
+<div class="panel"><div class="panel-head"><h2>Observed TCP entries for selected computer</h2><span class="muted">Snapshot metadata; not packet capture or evidence of cheating</span></div><div class="table-wrap"><table><thead><tr><th>Observation</th><th>Local address / port</th><th>Remote address / port</th></tr></thead><tbody id="lanTcpBody"></tbody></table></div></div>
+</section>
+<section class="page" id="page-recovery" hidden>
+<div class="bt-grid"><div>
+<div class="panel"><div class="panel-head"><h2>Connectivity and policy recovery — A08</h2><span class="muted">18-second heartbeat threshold</span></div>
+<div class="toolbar"><label>Search <input type="search" id="a08Search" placeholder="Computer ID"></label></div>
+<div class="table-wrap"><table><thead><tr><th>Computer</th><th>Heartbeat</th><th>Policy synchronization</th><th>USB</th><th>Bluetooth</th><th>LAN</th><th>Reconnects</th></tr></thead><tbody id="a08Body"></tbody></table></div>
+<div class="panel-foot">An authenticated heartbeat proves the registered certificate was accepted. No heartbeat is not proof of a physical LAN disconnection; offline cached restrictions are intended, not independently verified.</div></div>
+<div class="panel"><div class="panel-head"><h2>Connection and recovery audit</h2><span class="muted">Latest 200 records</span></div><div class="toolbar"><label>Search <input type="search" id="a08AuditSearch" placeholder="Computer / event"></label></div><div class="table-wrap"><table class="log-table"><thead><tr><th>Time</th><th>Computer</th><th>Event</th><th>Detail</th></tr></thead><tbody id="a08Audit"></tbody></table></div></div>
+</div><aside>
+<div class="panel bt-controls"><div class="panel-head"><h2>Authorized mock-exam outage test</h2></div><div class="inside">
+<p class="muted" id="a08Target">Click one computer ID in the table.</p>
+<label class="field">Duration<select id="a08Duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></label>
+<button class="primary" id="a08Start">Simulate communication loss</button><button id="a08Stop">Restore simulated connection now</button>
+<div class="flag">Returns temporary HTTP 503 for all student API requests from the selected enrolled device. Does NOT disable physical network adapters or change any firewall rule. Test auto-expires even if dashboard is closed.</div>
+<p id="a08TestStatus" class="formnote"></p>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>Selected computer — sync evidence</h2></div><div id="a08Details" class="inside"><p class="muted">Choose a computer.</p></div></div>
+</aside></div>
+<div class="panel"><div class="panel-head"><h2>Local cached session evidence</h2><span class="muted">Client-reported markers, not independent hardware readback</span></div><div class="table-wrap"><table><thead><tr><th>Sample</th><th>Module</th><th>Saved phase</th><th>Exam ID</th><th>Exam revision</th><th>Module revision / mode</th></tr></thead><tbody id="a08Cache"></tbody></table></div></div>
+</section>
+<section class="page" id="page-connections" hidden>
+<div class="panel"><div class="panel-head"><h2>Live LAN &amp; USB inventory</h2><span class="muted">Reported by integrated Windows agent</span></div>
+<div class="toolbar"><label>Search <input type="search" id="inventorySearch" placeholder="Computer or adapter"></label></div>
+<div class="table-wrap"><table><thead><tr><th>Computer</th><th>Authenticated presence</th><th>Inventory freshness</th><th>Network interfaces</th><th>USB disks</th><th>USB exam policy</th><th>Bluetooth</th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+<div class="panel-foot">Network interface status is informational; use LAN security for firewall policies. USB inventory is reported separately. USB disk inventory lists storage, not all HID peripherals. USB access still relies on the existing enforcement agent.</div></div>
+</section>
+<section class="page" id="page-sessions" hidden>
+<div class="panel"><div class="panel-head"><h2>Examination sessions</h2><span class="muted">Wait for explicit release acknowledgements</span></div><div class="table-wrap"><table><thead><tr><th>Exam ID</th><th>State</th><th>Computers</th><th>USB release</th><th>Bluetooth release</th><th>LAN release</th><th>Action</th></tr></thead><tbody id="sessionList"></tbody></table></div><div class="panel-foot">Wait for USB, Bluetooth and LAN release acknowledgements before restarting an exam.</div></div>
+</section>
+
+<section class="page" id="page-events" hidden>
+<div class="panel"><div class="panel-head"><h2>USB event log</h2><span class="muted">Latest 150 authenticated records</span></div><div class="toolbar"><label>Computer <select id="eventDevice"><option value="">All computers</option></select></label><label>Search <input id="eventSearch" type="search" placeholder="Event or peripheral"></label></div><div class="table-wrap"><table><thead><tr><th>Detected / received</th><th>Computer</th><th>Peripheral &amp; event</th><th>Policy decision</th><th>Enforcement</th></tr></thead><tbody id="eventsBody"></tbody></table></div><div class="panel-foot">An insertion records a security event, not proof of copying.</div></div>
+</section>
+
+<section class="page" id="page-tests" hidden>
+<div class="panel"><div class="panel-head"><h2>Manual test checklist</h2><div class="btnrow"><button id="export">Export results</button><button id="resetTests">Reset</button></div></div><div class="inside"><p class="muted">Record observed outcomes. These controls do not run hardware tests.</p><div class="btnrow" style="margin-top:7px"><strong id="testProgress"></strong><span id="testTotals" class="muted"></span></div><div class="progress"><i id="progressBar"></i></div><div id="checklist"></div></div></div>
+</section>
+</main>
+<footer class="status-strip"><span id="live">Connecting…</span><span id="lastRefresh">Awaiting database</span><span>Local teacher console · 127.0.0.1</span></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 const token="__AEGIS_DASHBOARD_TOKEN__";
 const $=id=>document.getElementById(id);
-let state={devices:[],sessions:[],profiles:[],events:[]}, selected=new Set(), busy=false, refreshing=false, toastTimer;
-const tests=[
-"Baseline: test USB file reads and writes before exam",
-"Teacher starts targeted exam and agent acknowledges configuration",
-"USB read access is denied",
-"USB write access is denied",
-"Keyboard and mouse still work",
-"Internal SSD and approved network still work",
-"USB connected before exam is restricted",
-"New USB insertion generates a teacher event",
-"Safely removing a USB device generates an event",
-"Untargeted computer remains unaffected",
-"Server stopped: restriction remains in effect",
-"Offline USB event delivered after reconnect",
-"Student agent restart retains exam policy",
-"Dedicated PC reboot retains restriction",
-"Revoked test device rejected; authorized again before release",
-"Teacher ends exam and receives release acknowledgement",
-"Original USB access restored and verified"
-];
-let results={};try{results=JSON.parse(localStorage.getItem("aegis-usb-v2-test-results")||"{}")||{};}catch(e){}
+let state={devices:[],sessions:[],profiles:[],events:[],bluetooth_audit:[],lan_audit:[],recovery_audit:[],time:0},a08Focused=null,selected=new Set(),btSelected=new Set(),lanSelected=new Set(),lanFocused=null,lanSessionChosen=false,focusedDevice=null,busy=false,refreshPromise=null,toastTimer,loaded=false;
 function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=String(content);return e}
-function badge(label,kind){return el("span","badge"+(kind?" "+kind:""),label)}
-function cell(content){const td=el("td");if(content instanceof Node)td.append(content);else td.textContent=String(content??"—");return td}
-function clearWithOptions(select, options, previous){select.replaceChildren();for(const [label,value] of options){const op=el("option","",label);op.value=String(value);select.append(op)}if([...select.options].some(o=>o.value===String(previous)))select.value=String(previous)}
-function toast(message,error=false){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").className="toast"+(error?" error":"");$("toast").style.display="block";toastTimer=setTimeout(()=>{$("toast").style.display="none"},6500)}
-async function api(path,data){const options={headers:{"X-Aegis-Token":token},cache:"no-store"};if(data!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}const r=await fetch(path,options);const result=await r.json();if(!r.ok)throw new Error(result.error||"Request failed");return result}
-const eligible=d=>d.status==="authorized"&&(!d.exam||(d.exam.state==="ENDED"&&d.exam.phase==="RELEASED"));
-function ageText(age){return age===null||age===undefined?"Never":age<60?age+"s ago":Math.floor(age/60)+"m ago"}
-function dateText(date){if(!date)return "—";const t=new Date(date);return isNaN(t)?String(date):t.toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function cell(content){const e=el("td");if(content instanceof Node)e.append(content);else e.textContent=String(content??"—");return e}
+function status(label,kind="neutral"){const e=el("span","status "+kind);e.append(el("span","dot"),document.createTextNode(label));return e}
+function sub(main,detail){const e=el("div");e.append(main instanceof Node?main:document.createTextNode(String(main??"—")));if(detail)e.append(el("span","subline",detail));return e}
+function empty(body,cols,msg){const tr=el("tr"),td=el("td","empty",msg);td.colSpan=cols;tr.append(td);body.append(tr)}
+function opt(select,options,previous){select.replaceChildren();for(const [label,v] of options){const o=el("option","",label);o.value=String(v);select.append(o)}if([...select.options].some(o=>o.value===String(previous)))select.value=String(previous)}
+function shortId(id){return id?String(id).slice(0,8):"—"}
+function ageText(age){return age==null?"Never":age<60?Math.floor(age)+"s ago":Math.floor(age/60)+"m ago"}
+function dateText(value){if(value==null)return "—";const d=new Date(typeof value==="number"?value*1000:value);return isNaN(d)?String(value):d.toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function toast(message,error=false){clearTimeout(toastTimer);$("toast").textContent=String(message);$("toast").className="toast"+(error?" error":"");$("toast").style.display="block";toastTimer=setTimeout(()=>$("toast").style.display="none",6500)}
+async function api(path,data){const options={headers:{"X-Aegis-Token":token},cache:"no-store"};if(data!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}const r=await fetch(path,options);const body=await r.json();if(!r.ok)throw new Error(body.error||"Request failed");return body}
+function eligible(d){return d.status==="authorized"&&d.connection==="ONLINE"&&d.bluetooth?.report_age!=null&&d.bluetooth.report_age<=45&&d.bluetooth.health==="ACKNOWLEDGED"&&d.lan?.health==="ACKNOWLEDGED"&&d.lan.report_age<=60&&d.lan.inventory?.firewall_ready===true&&["IDLE","RELEASED"].includes(d.lan.phase)&&(!d.exam||(d.exam.state==="ENDED"&&d.exam.phase==="RELEASED"&&d.bluetooth?.health==="ACKNOWLEDGED"&&d.bluetooth?.phase==="RELEASED"))}
 function profile(){return state.profiles.find(p=>String(p.id)===$("subject").value)}
-function renderProfiles(){const old=$("department").value;const depts=[...new Set(state.profiles.map(p=>p.department))];clearWithOptions($("department"),depts.length?depts.map(d=>[d,d]):[["No profiles",""]],old);renderSubjects()}
-function renderSubjects(){const old=$("subject").value;const subjects=state.profiles.filter(p=>p.department===$("department").value);clearWithOptions($("subject"),subjects.length?subjects.map(p=>[p.subject,p.id]):[["No subjects",""]],old);renderPolicy()}
-function renderPolicy(){const p=profile(),box=$("policy");box.replaceChildren();box.className="policy-preview";if(!p){box.append(el("strong","","No subject policy found"),el("p","","Initialize the existing policy database."))}
-else if(p.permissions.length){box.classList.add("warn");box.append(el("strong","","Equipment exceptions are unsupported by this adapter"),el("p","",p.permissions.join(", ")+". Select a standard subject for this Windows removable-disk test."))}
-else box.append(el("strong","","Windows removable-disk policy"),el("p","","USB disk read, write and execute restricted · keyboard, mouse and approved network unaffected by this adapter."),el("p","","Exam mode is metadata here. Internet and Bluetooth enforcement are separate modules."));updateStart()}
-function updateStart(){const p=profile();$("selectedCount").textContent=selected.size+" device"+(selected.size===1?"":"s")+" selected";$("start").disabled=busy||!p||p.permissions.length>0||selected.size===0}
-function noRows(tbody,cols,message){const tr=el("tr");const td=el("td","empty",message);td.colSpan=cols;tr.append(td);tbody.append(tr)}
-function renderDevices(){const body=$("devicesBody");body.replaceChildren();selected=new Set([...selected].filter(id=>state.devices.some(d=>d.device_id===id&&eligible(d))));if(!state.devices.length)noRows(body,5,"No registered computers. Check your device registry.");
-for(const d of state.devices){
-const tr=el("tr"),chk=el("input","devcheck");chk.type="checkbox";chk.checked=selected.has(d.device_id);chk.disabled=busy||!eligible(d);chk.setAttribute("aria-label","Select "+d.device_id);chk.addEventListener("change",()=>{chk.checked?selected.add(d.device_id):selected.delete(d.device_id);updateStart()});
-const name=el("div");name.append(el("div","device-name",d.device_id),el("div","secondary-text","Heartbeat: "+ageText(d.last_seen_age)));
-const connection=badge(d.connection,d.connection==="ONLINE"?"green":d.connection==="REVOKED"||d.connection==="OFFLINE"?"red":"");
-const report=el("div");if(d.exam){const phase=d.exam.phase;report.append(badge(phase==="CONFIGURED_UNVERIFIED"?"Configured · verify":phase.replaceAll("_"," "),phase==="RELEASED"?"green":phase==="ERROR"?"red":"amber"));
-report.append(el("div","secondary-text",d.exam.detail||"Awaiting agent"),el("div","secondary-text","Report: "+dateText(d.exam.reported_at)))}else report.append(badge("No exam"));
-const action=el("div");action.append(badge(d.status==="authorized"?"Authorized":"Revoked",d.status==="authorized"?"green":"red"));
-const btn=el("button","small "+(d.status==="authorized"?"danger":"secondary"),d.status==="authorized"?"Revoke":"Activate");btn.type="button";btn.style.marginTop="6px";btn.disabled=busy;btn.addEventListener("click",()=>changeAuthorization(d));action.append(el("br"),btn);
-tr.append(cell(chk),cell(name),cell(connection),cell(report),cell(action));body.append(tr)
-}updateStart()}
-function renderSessions(){const list=$("sessionList");list.replaceChildren();const groups=new Map();for(const s of state.sessions){if(!groups.has(s.exam_id))groups.set(s.exam_id,[]);groups.get(s.exam_id).push(s)}if(!groups.size){list.append(el("div","empty","No v2 examination sessions yet."));return}
-for(const [id,rows] of groups){const active=rows.some(r=>r.state==="ACTIVE");const release=rows.every(r=>r.phase==="RELEASED");const box=el("div","session"),content=el("div");const title=el("div","session-title");title.append(badge(active?"ACTIVE":release?"RELEASED":"AWAITING RELEASE",active?"blue":release?"green":"amber"),el("strong","",rows.length+" computer"+(rows.length===1?"":"s")));content.append(title,el("div","session-id",id));content.append(el("div","session-detail",rows.map(r=>r.device_id+" · "+r.phase.replaceAll("_"," ")).join(" | ")));box.append(content);if(active){const b=el("button","danger small","End exam");b.disabled=busy;b.addEventListener("click",()=>endExam(id,rows.length));box.append(b)}list.append(box)}}
-function renderEvents(){const old=$("eventDevice").value;const known=[...new Set([...state.devices.map(d=>d.device_id),...state.events.map(e=>e.device_id)])];clearWithOptions($("eventDevice"),[["All computers",""],...known.map(d=>[d,d])],old);filterEvents()}
-function filterEvents(){const body=$("eventsBody");body.replaceChildren();const term=$("eventSearch").value.trim().toLowerCase(),device=$("eventDevice").value;const events=state.events.filter(e=>(!device||e.device_id===device)&&(!term||[e.device_id,e.peripheral,e.event_type,e.decision].some(v=>String(v).toLowerCase().includes(term))));if(!events.length)noRows(body,5,"No matching USB events.");for(const e of events){const when=el("div");when.append(el("div","nowrap",dateText(e.occurred_at)),el("div","secondary-text","Received: "+dateText(e.received_at)));const peripheral=el("div");peripheral.append(el("strong","",e.peripheral),el("div","secondary-text",e.event_type.replaceAll("_"," ")));const tr=el("tr");tr.append(cell(when),cell(e.device_id),cell(peripheral),cell(badge(e.decision.replaceAll("_"," "),e.decision==="REMOVED"?"":"amber")),cell(badge(e.enforcement==="CONFIGURED_UNVERIFIED"?"Configured · verify":"Not verified","amber")));body.append(tr)}}
-async function refresh(){if(refreshing)return;refreshing=true;try{state=await api("/api/state");$("live").textContent="Local dashboard connected";$("live").className="live";$("registered").textContent=state.devices.length;$("online").textContent=state.devices.filter(d=>d.connection==="ONLINE").length;$("active").textContent=new Set(state.sessions.filter(s=>s.state==="ACTIVE").map(s=>s.exam_id)).size;$("eventCount").textContent=state.events.length;$("globalNote").hidden=state.registry_exists&&state.catalog_exists;$("globalNote").textContent="Existing registry or subject catalog not found. Run this dashboard from your configured AEGIS project account.";renderProfiles();renderDevices();renderSessions();renderEvents();$("lastRefresh").textContent="Local data updated "+new Date(state.time*1000).toLocaleTimeString()+". Teacher server and student agent run separately."}catch(e){$("live").textContent="Dashboard unavailable";$("live").className="live error";$("lastRefresh").textContent=e.message}finally{refreshing=false}}
-async function action(path,data,message){if(busy)return;busy=true;updateStart();renderDevices();renderSessions();try{const result=await api(path,data);toast(message(result));await refresh()}catch(e){toast(e.message,true)}finally{busy=false;renderDevices();renderSessions();updateStart()}}
-async function startExam(){const p=profile();if(!p||!selected.size)return;const targets=[...selected];if(!confirm("Start "+p.subject+" on "+targets.join(", ")+"? This requests real removable-storage restrictions on those computers."))return;selected.clear();await action("/api/start",{profile_id:p.id,mode:$("mode").value,devices:targets},r=>"Exam queued: "+r.exam_id)}
-async function endExam(id,count){if(!confirm("End this exam for "+count+" computer(s)? Their agents will restore saved settings on receipt."))return;await action("/api/end",{exam_id:id},r=>r.message)}
-async function changeAuthorization(d){const revoke=d.status==="authorized";if(!confirm(revoke?"Revoke "+d.device_id+"? It will reject new authenticated requests, including release. Reactivate before ending any active exam.":"Authorize "+d.device_id+" again?"))return;await action("/api/authorization",{device_id:d.device_id,status:revoke?"revoked":"authorized"},r=>r.message)}
-function drawTests(){const container=$("checklist");container.replaceChildren();tests.forEach((test,i)=>{const row=el("div","checkrow"),label=el("label","checktitle",test),select=el("select");select.id="test-"+i;select.setAttribute("aria-label",test);label.htmlFor=select.id;clearWithOptions(select,[["Not tested",""],["Pass","pass"],["Fail","fail"]],results[i]||"");select.addEventListener("change",()=>{results[i]=select.value;try{localStorage.setItem("aegis-usb-v2-test-results",JSON.stringify(results))}catch(e){}testProgress()});row.append(label,select);container.append(row)});testProgress()}
-function testProgress(){const pass=tests.filter((_,i)=>results[i]==="pass").length,fail=tests.filter((_,i)=>results[i]==="fail").length;$("testProgress").textContent=(pass+fail)+"/"+tests.length+" tested";$("testTotals").textContent=pass+" passed · "+fail+" failed · "+(tests.length-pass-fail)+" untested";$("progressBar").style.width=String((pass+fail)/tests.length*100)+"%"}
-function exportTests(){const data={exported_at:new Date().toISOString(),note:"Manual verification results; not automated physical tests.",tests:tests.map((test,i)=>({test,result:results[i]||"not tested"})),latest_exam_sessions:state.sessions};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="aegis-usb-test-results.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)}
-$("department").onchange=renderSubjects;$("subject").onchange=renderPolicy;$("start").onclick=startExam;$("refresh").onclick=refresh;$("eventDevice").onchange=filterEvents;$("eventSearch").oninput=filterEvents;$("selectAvailable").onclick=()=>{selected=new Set(state.devices.filter(d=>eligible(d)&&d.connection==="ONLINE").map(d=>d.device_id));renderDevices()};$("export").onclick=exportTests;$("resetTests").onclick=()=>{if(confirm("Reset manual checklist results?")){results={};try{localStorage.removeItem("aegis-usb-v2-test-results")}catch(e){}drawTests()}};drawTests();refresh();setInterval(refresh,3000);
+function renderProfiles(){opt($("department"),[...new Set(state.profiles.map(p=>p.department))].map(d=>[d,d]),$("department").value);renderSubjects()}
+function renderSubjects(){const subjects=state.profiles.filter(p=>p.department===$("department").value);opt($("subject"),subjects.length?subjects.map(p=>[p.subject,p.id]):[["No subjects",""]],$("subject").value);renderPolicy()}
+function renderPolicy(){const p=profile();$("policy").className="formnote"+(p?.permissions.length?" warn":"");$("policy").textContent=!p?"No subject profile available. Check the policy database.":p.permissions.length?"This USB adapter cannot enforce equipment exceptions. Choose a standard profile.":"USB removable-disk read/write/execute restricted; Bluetooth blocked by default. LAN policy follows exam mode. Closed-book restricts all non-exempt IP destinations; restricted mode starts teacher-only until trusted hosts are added; open-internet mode restricts local peers. Use a dedicated student PC for testing.";updateButtons()}
+function focused(){return activeRows().find(d=>d.device_id===focusedDevice)}
+function fresh(b){return b?.report_age!=null&&b.report_age<=45}
+function validPass(b){return b?.result?.status==="PASS"&&state.time-b.result.received<=300&&b.mode==="BLOCKED"&&b.phase==="BLOCKED"&&b.health==="ACKNOWLEDGED"&&fresh(b)}
+function updateButtons(){
+ $("selectedCount").textContent=selected.size+" selected";
+ $("start").disabled=busy||!loaded||!selected.size||!profile()||Boolean(profile()?.permissions.length);
+ $("btSelectedCount").textContent=btSelected.size+" selected";
+ $("btTarget").textContent=btSelected.size?btSelected.size+" computer(s) in exam "+shortId($("btSession").value):"Select one or more computers.";
+ for(const id of ["btBlock","btAllow","btVerify"])$(id).disabled=busy||!loaded||!btSelected.size;
+ const d=focused(),b=d?.bluetooth,ok=!busy&&loaded&&d?.status==="authorized"&&d.connection==="ONLINE"&&fresh(b);
+ $("btChallenge").disabled=!(ok&&b.mode==="WINDOW"&&b.health==="ACKNOWLEDGED"&&b.inventory?.bt_ok&&$("peripheral").value);
+ $("btApprove").disabled=!(ok&&validPass(b));
+ updateLanButtons();updateA08Buttons();
+}
+function healthKind(h){return h==="ACKNOWLEDGED"?"ok":h==="ERROR"||h==="MISMATCH"||h==="SUSPENDED"?"bad":h==="NO_ADAPTER"?"neutral":"warning"}
+function healthLabel(h){return ({ACKNOWLEDGED:"Acknowledged",ERROR:"Error",MISMATCH:"Mismatch",NO_ADAPTER:"No adapter",PENDING:"Pending",STALE:"Stale",SUSPENDED:"Suspended locally"})[h]||"Not reported"}
+function renderDevices(){const body=$("devicesBody");body.replaceChildren();selected=new Set([...selected].filter(id=>state.devices.some(d=>d.device_id===id&&eligible(d))));const q=$("deviceSearch").value.trim().toLowerCase();const rows=state.devices.filter(d=>d.device_id.toLowerCase().includes(q));for(const d of rows){const tr=el("tr"),check=el("input");check.type="checkbox";check.checked=selected.has(d.device_id);check.disabled=busy||!eligible(d);check.setAttribute("aria-label","Select "+d.device_id);check.onchange=()=>{check.checked?selected.add(d.device_id):selected.delete(d.device_id);tr.classList.toggle("selected",check.checked);updateButtons()};tr.classList.toggle("selected",check.checked);
+const conn=status(d.connection,d.connection==="ONLINE"?"ok":d.connection==="REVOKED"||d.connection==="OFFLINE"?"bad":"neutral");
+const exam=d.exam;const usb=exam?sub(status(exam.phase.replaceAll("_"," "),exam.phase==="RELEASED"?"ok":exam.phase==="ERROR"?"bad":"warning"),(exam.detail||"Awaiting agent")+" · "+dateText(exam.reported_at)):status("No exam");
+const b=d.bluetooth;const bt=b?sub(status(b.mode+" · "+healthLabel(b.health),healthKind(b.health)),b.phase?"Last readback: "+b.phase:"No agent report"):status("No exam");
+const auth=el("div");auth.append(status(d.status,d.status==="authorized"?"ok":"bad"));const btn=el("button","",d.status==="authorized"?"Revoke":"Activate");btn.style.display="block";btn.style.marginTop="5px";btn.disabled=busy;btn.onclick=()=>changeAuthorization(d);auth.append(btn);
+tr.append(cell(check),cell(el("strong","mono",d.device_id)),cell(sub(conn,ageText(d.last_seen_age))),cell(usb),cell(bt),cell(sub(status(d.lan?.mode||"Not reported",healthKind(d.lan?.health)),(d.lan?.phase||"Pending")+" · "+(d.lan?.inventory?.firewall_ready===false?"Firewall not ready":healthLabel(d.lan?.health)))),cell(auth));body.append(tr)}
+if(!rows.length)empty(body,7,"No matching registered computers.");updateButtons()}
+function activeRows(){return state.devices.filter(d=>d.exam?.state==="ACTIVE"&&d.exam.exam_id===$("btSession").value)}
+function renderBtSessions(){const ids=[...new Set(state.sessions.filter(s=>s.state==="ACTIVE").map(s=>s.exam_id))];const prev=$("btSession").value;opt($("btSession"),ids.length?ids.map(id=>[shortId(id)+" · "+state.sessions.filter(s=>s.exam_id===id&&s.state==="ACTIVE").length+" PC(s)",id]):[["No active exam",""]],prev);if(prev!==$("btSession").value){btSelected.clear();focusedDevice=null}}
+function remaining(b){return b?.expires_at!=null?Math.max(0,Math.ceil(b.expires_at-state.time))+" s remaining":""}
+function renderBt(){const body=$("btBody");body.replaceChildren();const all=activeRows();const allowed=all.filter(d=>d.status==="authorized");btSelected=new Set([...btSelected].filter(id=>allowed.some(d=>d.device_id===id)));const q=$("btSearch").value.toLowerCase().trim();const rows=all.filter(d=>d.device_id.toLowerCase().includes(q));$("btScope").textContent=rows.length+" shown · "+allowed.length+" eligible";for(const d of rows){const tr=el("tr");const chk=el("input");chk.type="checkbox";chk.checked=btSelected.has(d.device_id);chk.disabled=busy||d.status!=="authorized";chk.setAttribute("aria-label","Bluetooth target "+d.device_id);chk.onchange=()=>{chk.checked?btSelected.add(d.device_id):btSelected.delete(d.device_id);tr.classList.toggle("selected",chk.checked);focusedDevice=d.device_id;renderDetails();updateButtons()};tr.classList.toggle("selected",chk.checked);const link=el("button","mono",d.device_id);link.style.padding="3px 6px";link.style.minHeight="23px";link.onclick=()=>{focusedDevice=d.device_id;renderDetails()};
+const b=d.bluetooth||{};const mode=b.mode||"BLOCKED";const requested=sub(status(mode,mode==="BLOCKED"?"blue":"warning"),remaining(b)||"Revision "+(b.revision??0));const actual=status(b.phase||"Not reported",b.phase==="ERROR"?"bad":b.phase==="BLOCKED"?"ok":b.phase?.endsWith("_ENABLED")?"warning":"neutral");const ack=status(healthLabel(b.health),healthKind(b.health));tr.append(cell(chk),cell(sub(link,d.status!=="authorized"?"REVOKED":d.connection)),cell(requested),cell(actual),cell(ack),cell(sub(dateText(b.reported_at),ageText(b.report_age))));body.append(tr)}if(!rows.length)empty(body,6,"No matching computers in this active examination.");$("btAll").disabled=busy||!allowed.length;$("btNone").disabled=busy;updateButtons();renderDetails()}
+function renderDetails(){
+ const box=$("btDetails");box.replaceChildren();const d=focused(),b=d?.bluetooth||{};
+ $("focusLabel").textContent=d?"Computer: "+d.device_id:"Click a computer ID on the left.";
+ const peripherals=(b.mode==="WINDOW"&&b.health==="ACKNOWLEDGED"&&fresh(b)&&b.inventory?.bt_ok?(b.inventory.peripherals||[]):[]).filter(p=>p.connected&&p.pnp_id);
+ const prior=$("peripheral").value;opt($("peripheral"),[["Select connected device",""],...peripherals.map(p=>[(p.name||p.address)+" · "+p.address,p.pnp_id])],prior);
+ const r=b.result;
+ $("challengeStatus").textContent=b.mode==="TEST"?"Verification running or awaiting student popup.":r?r.status+" · "+r.kind+" · "+r.address+"\n"+r.detail+" ("+dateText(r.received)+")":"No verification result for this exam.";
+ $("challengeStatus").style.whiteSpace="pre-line";
+ $("challengeStatus").className="formnote"+(r?.status==="FAIL"?" warn":"");
+ if(!d){box.append(el("p","muted","Choose one computer."));updateButtons();return}
+ const dl=el("dl","details");
+ for(const [key,value] of [["Computer",d.device_id],["Policy",b.mode],["Readback",b.phase],["Health",healthLabel(b.health)],["Exam rev.",b.exam_revision],["BT rev.",b.bt_revision],["Expires",dateText(b.expires_at)],["Report",dateText(b.reported_at)],["Details",b.detail],["Connected",(b.inventory?.connected||[]).join(", ")],["Paired",(b.inventory?.paired||[]).join(", ")],["Transfer UI",b.inventory?.local_ok?(b.inventory.fsquirt?"Observed":"Not observed"):"Unknown"],["BT scan",b.inventory?.bt_error||(!b.inventory?.bt_ok?"Unavailable / not enabled":"OK")]]){dl.append(el("dt","",key),el("dd","",value??"—"))}
+ box.append(dl);updateButtons();
+}
+function renderAudit(){
+ const q=$("auditSearch").value.toLowerCase().trim(),body=$("auditBody");body.replaceChildren();
+ const rows=(state.bluetooth_audit||[]).filter(e=>[e.device_id,e.action,e.detail].some(v=>String(v).toLowerCase().includes(q)));
+ for(const e of rows){const tr=el("tr");tr.append(cell(dateText(e.occurred)),cell(el("span","mono",e.device_id)),cell(e.action),cell(e.detail));body.append(tr)}
+ if(!rows.length)empty(body,4,"No matching audit entries.");
+}
+function renderInventory(){
+ const body=$("inventoryBody"),q=$("inventorySearch").value.trim().toLowerCase();body.replaceChildren();
+ for(const d of state.devices){
+ const b=d.bluetooth||{},v=b.inventory||{},l=d.lan||{},n=l.inventory||{},nets=n.adapters||[],disks=v.usb||[];
+ if(![d.device_id,...nets.map(x=>x.name+" "+x.description),...disks.map(u=>u.name)].join(" ").toLowerCase().includes(q))continue;
+ const net=el("div"),usb=el("div"),good=n.network_ok&&l.report_age!=null&&l.report_age<=60,usbGood=v.local_ok&&fresh(b);
+ if(good){for(const x of nets)net.append(sub(status((x.name||"Interface")+" · "+x.status,x.status==="Up"?"ok":"neutral"),(n.addresses||[]).filter(a=>a.index===x.index).map(a=>a.address+"/"+a.prefix).join(", ")||x.description));if(!nets.length)net.textContent="None reported"}else net.textContent="Not current";
+ if(usbGood){for(const u of disks)usb.append(sub(u.name||"USB disk","Disk "+u.number+(u.system?" · System":"")));if(!disks.length)usb.textContent="No USB disks detected"}else usb.textContent="Not current";
+ const tr=el("tr");tr.append(cell(el("strong","mono",d.device_id)),cell(sub(status(d.connection,d.connection==="ONLINE"?"ok":"bad"),ageText(d.last_seen_age))),cell(sub(status(good?"Current":"Unavailable / stale",good?"ok":"warning"),ageText(l.report_age))),cell(net),cell(usb),cell(d.exam?sub(status(d.exam.phase,d.exam.phase==="ERROR"?"bad":"neutral"),d.exam.detail):"No exam"),cell(sub(status(b.mode||"Not reported",healthKind(b.health)),b.detail)));body.append(tr)
+ }
+ if(!body.children.length)empty(body,7,"No matching computers.");
+}
+function lanActive(){return state.devices.filter(d=>d.exam?.state==="ACTIVE"&&d.exam.exam_id===$("lanSession").value)}
+function lanRows(){return $("lanSession").value?lanActive():state.devices}
+function renderLanSessions(){
+ const ids=[...new Set(state.sessions.filter(s=>s.state==="ACTIVE").map(s=>s.exam_id))],prev=$("lanSession").value;
+ opt($("lanSession"),[...ids.map(id=>[shortId(id)+" · "+state.sessions.filter(s=>s.exam_id===id&&s.state==="ACTIVE").length+" PC(s)",id]),["All computers (read-only)",""]],lanSessionChosen?prev:prev||ids[0]||"");
+ if(prev!==$("lanSession").value){lanSelected.clear();lanFocused=null}
+}
+function updateLanButtons(){
+ $("lanSelectedCount").textContent=lanSelected.size+" selected";
+ $("lanTarget").textContent=lanSelected.size?lanSelected.size+" computer(s) in exam "+shortId($("lanSession").value):"Select one or more computers.";
+ const mode=$("lanMode").value,allow=["RESTRICTED_INTERNET","OPEN_INTERNET"].includes(mode);
+ $("lanTrusted").disabled=!allow||busy;
+ $("lanApply").disabled=busy||!loaded||!lanSelected.size;
+ $("lanAll").disabled=busy||!lanActive().some(d=>d.status==="authorized");$("lanNone").disabled=busy;
+ $("lanModeHelp").textContent=({CLOSED_BOOK:"Blocks non-exempt IPv4 and IPv6 destinations; teacher and loopback remain exempt.",RESTRICTED_INTERNET:"Blocks all other destinations; add explicitly trusted host IPs. This is not a domain or URL allowlist.",OPEN_INTERNET:"Blocks private/observed on-link subnets and local multicast, except trusted addresses; public internet may remain available.",MONITOR:"Removes only AEGIS LAN rules; no network restriction from this module."})[mode];
+}
+function renderLan(){
+ const body=$("lanBody");body.replaceChildren();const all=lanRows(),allowed=lanActive().filter(d=>d.status==="authorized"),q=$("lanSearch").value.toLowerCase().trim();
+ lanSelected=new Set([...lanSelected].filter(id=>allowed.some(d=>d.device_id===id)));
+ const rows=all.filter(d=>d.device_id.toLowerCase().includes(q));$("lanScope").textContent=rows.length+" shown · "+allowed.length+" eligible";
+ for(const d of rows){
+  const tr=el("tr"),chk=el("input");chk.type="checkbox";chk.checked=lanSelected.has(d.device_id);chk.disabled=busy||!$("lanSession").value||d.status!=="authorized";chk.setAttribute("aria-label","LAN target "+d.device_id);tr.classList.toggle("selected",chk.checked);
+  chk.onchange=()=>{chk.checked?lanSelected.add(d.device_id):lanSelected.delete(d.device_id);tr.classList.toggle("selected",chk.checked);lanFocused=d.device_id;renderLanDetails();updateLanButtons()};
+  const link=el("button","mono",d.device_id);link.onclick=()=>{lanFocused=d.device_id;renderLanDetails()};
+  const l=d.lan||{},v=l.inventory||{},current=l.health==="ACKNOWLEDGED"&&l.report_age<=60;
+  tr.append(cell(chk),cell(sub(link,d.connection)),cell(sub(l.mode||"—","Revision "+(l.lan_revision??0))),cell(sub(status(healthLabel(l.health),healthKind(l.health)),(l.phase||"Pending")+" · "+(v.rule_count??"—")+" rules")),cell(sub(current&&v.tcp_ok?status(String(v.tcp_denied_count||0)+" review",v.tcp_denied_count?"warning":"neutral"):"Unknown",v.tcp_complete===false?"Incomplete sample":"")),cell(sub(dateText(l.reported_at),ageText(l.report_age))));body.append(tr)
+ }
+ if(!rows.length)empty(body,6,"No matching computers.");renderLanDetails();updateLanButtons();
+}
+function renderLanDetails(){
+ const box=$("lanDetails"),tcp=$("lanTcpBody");box.replaceChildren();tcp.replaceChildren();const d=lanRows().find(x=>x.device_id===lanFocused);
+ if(!d){box.append(el("p","muted","Click a PC in the LAN table."));empty(tcp,3,"Choose a computer.");return}
+ const l=d.lan||{},v=l.inventory||{},dl=el("dl","details");
+ for(const [key,value] of [["Computer",d.device_id],["Requested",l.mode],["Readback",l.phase],["Health",healthLabel(l.health)],["Exam rev.",l.exam_revision],["LAN rev.",l.lan_revision],["Teacher IP",v.teacher],["Trusted IPs",(l.trusted||[]).join(", ")||"None"],["Firewall profiles",(v.profiles||[]).map(x=>x.name+": "+x.enabled+"; local rules "+x.local_rules).join(" | ")],["Firewall readiness",v.firewall_ready===true?"Ready":v.firewall_error||"Not verified"],["Rule count",v.rule_count],["Deny ranges",(v.planned_ranges||[]).join(", ")],["Interfaces",(v.adapters||[]).map(x=>x.name+": "+x.status).join(" | ")],["On-link routes",(v.local_networks||[]).join(", ")],["DNS servers",(v.dns||[]).join(", ")],["TCP sample",v.tcp_ok?(v.tcp_complete?"Available":"Partial"):"Unavailable"],["Last report",dateText(l.reported_at)],["Detail",l.detail]])dl.append(el("dt","",key),el("dd","",value??"—"));
+ box.append(dl);
+ for(const [label,entries] of [["Conflicts with deny plan",v.tcp_review||[]],["Service-port observation",v.service_review||[]]])for(const x of entries){const tr=el("tr");tr.append(cell(label),cell(x.local+" : "+x.local_port),cell(x.remote+" : "+x.remote_port));tcp.append(tr)}
+ if(!tcp.children.length)empty(tcp,3,v.tcp_ok?"No review entries in reported sample. Not proof of no traffic.":"TCP snapshot not available.");
+}
+function renderLanAudit(){
+ const body=$("lanAuditBody"),q=$("lanAuditSearch").value.toLowerCase().trim();body.replaceChildren();
+ for(const e of (state.lan_audit||[]).filter(e=>[e.device_id,e.action,e.detail].some(v=>String(v).toLowerCase().includes(q)))){const tr=el("tr");tr.append(cell(dateText(e.occurred)),cell(el("span","mono",e.device_id)),cell(e.action),cell(e.detail));body.append(tr)}
+ if(!body.children.length)empty(body,4,"No network audit entries.");
+}
+async function applyLan(){
+ const targets=[...lanSelected],session=$("lanSession").value,mode=$("lanMode").value;
+ if(!targets.length||!session)return;
+ const trusted=["RESTRICTED_INTERNET","OPEN_INTERNET"].includes(mode)?$("lanTrusted").value.split(/[\s,;]+/).filter(Boolean):[];
+ if(!confirm("Apply "+mode+" to "+targets.length+" selected computer(s)? "+(mode==="MONITOR"?"This removes AEGIS network restrictions.":"Network connectivity may change. Teacher IP remains exempt; trust only approved infrastructure.")))return;
+ await action("/api/lan",{devices:targets,exam_id:session,mode,trusted,confirmed:true},r=>r.updated+" LAN policy(s) queued; await firewall readback.");
+}
+function a08Label(v){
+ return ({AUTHENTICATED:"Authenticated",OFFLINE:"Heartbeat missing",NOT_SEEN:"Not seen",SYNCHRONIZED:"Synchronized",SYNC_PENDING:"Synchronizing",REVIEW:"Review required",UNKNOWN:"Unknown",CURRENT:"Current",WAITING:"Waiting",UNKNOWN_OFFLINE:"Offline / unknown",IDLE_CONTACTS_CURRENT:"Idle contacts current"})[v]||"Unknown"
+}
+function a08Kind(v){
+ return ["AUTHENTICATED","SYNCHRONIZED","CURRENT","IDLE_CONTACTS_CURRENT"].includes(v)?"ok":["OFFLINE","REVIEW"].includes(v)?"bad":"warning"
+}
+function a08Selected(){return state.devices.find(d=>d.device_id===a08Focused)}
+function updateA08Buttons(){
+ const d=a08Selected(),r=d?.a08||{},sim=r.sim_until&&r.sim_until>state.time;
+ $("a08Target").textContent=d?"Computer: "+d.device_id:"Click one computer ID in the table.";
+ $("a08Start").disabled=busy||!loaded||!d||d.status!=="authorized"||d.exam?.state!=="ACTIVE"||r.state!=="AUTHENTICATED"||r.modules?.USB?.status!=="CURRENT"||r.modules?.LAN?.status!=="CURRENT"||Boolean(sim);
+ $("a08Stop").disabled=busy||!loaded||!d||d.status!=="authorized"||!sim;
+ $("a08TestStatus").textContent=sim?"Simulated outage: "+Math.max(0,Math.ceil(r.sim_until-state.time))+" seconds remaining.": "No simulated outage active.";
+}
+function renderA08(){
+ const body=$("a08Body"),q=$("a08Search").value.toLowerCase().trim();body.replaceChildren();
+ for(const d of state.devices.filter(x=>x.device_id.toLowerCase().includes(q))){
+  const r=d.a08||{},tr=el("tr"),link=el("button","mono",d.device_id);link.onclick=()=>{a08Focused=d.device_id;renderA08Details();updateA08Buttons()};
+  let cells=[cell(sub(link,d.exam?.state||"No exam")),cell(sub(status(d.status!=="authorized"?"Revoked":a08Label(r.state),d.status!=="authorized"?"bad":a08Kind(r.state)),ageText(r.age))),cell(status(a08Label(r.sync),a08Kind(r.sync)))];
+  for(const name of ["USB","Bluetooth","LAN"]){const m=r.modules?.[name]||{};cells.push(cell(sub(status(a08Label(m.status),a08Kind(m.status)),m.phase||"—")))}
+  cells.push(cell(r.reconnects??0));tr.append(...cells);body.append(tr)
+ }
+ if(!body.children.length)empty(body,7,"No matching computers.");
+ renderA08Details();renderA08Audit();updateA08Buttons()
+}
+function renderA08Details(){
+ const d=a08Selected(),box=$("a08Details"),body=$("a08Cache");box.replaceChildren();body.replaceChildren();
+ if(!d){box.append(el("p","muted","Click a computer ID."));empty(body,6,"No computer selected.");return}
+ const r=d.a08||{},ex=r.expected||{},last=r.last_outage,dl=el("dl","details");
+ for(const [k,v] of [["Computer",d.device_id],["Heartbeat",a08Label(r.state)],["Last contact",dateText(r.last_seen)],["Offline detected",dateText(r.offline_since)],["Current contact",dateText(r.connected_since)],["Synchronization",a08Label(r.sync)],["Last complete",dateText(r.last_sync)],["Exam state",ex.state],["Exam revision",ex.exam_revision],["BT revision",ex.bt_revision],["LAN revision",ex.lan_revision],["Reported outage",last?last.duration.toFixed(1)+" seconds / "+last.attempts+" failed attempts":"None"],["Outage received",dateText(last?.received)],["Reason",last?.reason]])dl.append(el("dt","",k),el("dd","",v??"—"));
+ for(const name of ["USB","Bluetooth","LAN"]){
+  const m=r.modules?.[name]||{};dl.append(el("dt","",name+" sync"),el("dd","",a08Label(m.status)+" · expected "+(m.expected_phase||"—")+" rev "+(m.expected_revision??"—")+"; last "+(m.phase||"—")+" rev "+(m.reported_revision??"—")+" · "+ageText(m.age)));
+ }
+ box.append(dl);
+ for(const [name,cache] of [["Last accepted heartbeat",r.cache],["First failed heartbeat (last outage)",last?.cache]])for(const module of ["USB","Bluetooth","LAN"]){
+   const row=cache?.[module];if(!row)continue;
+   const tr=el("tr");tr.append(cell(name),cell(module),cell(row.phase),cell(el("span","mono",row.exam_id)),cell(row.exam_revision),cell(row.module_revision+" · "+row.mode));body.append(tr)
+ }
+ if(!body.children.length)empty(body,6,"No client cache samples.");
+}
+function renderA08Audit(){
+ const body=$("a08Audit"),q=$("a08AuditSearch").value.toLowerCase().trim();body.replaceChildren();
+ for(const event of (state.recovery_audit||[]).filter(e=>[e.device_id,e.event,e.detail].some(v=>String(v).toLowerCase().includes(q)))){
+  const tr=el("tr");tr.append(cell(dateText(event.occurred)),cell(el("span","mono",event.device_id)),cell(event.event),cell(event.detail));body.append(tr)
+ }
+ if(!body.children.length)empty(body,4,"No recovery events.");
+}
+async function a08Test(actionName){
+ const d=a08Selected();if(!d)return;
+ const dur=Number($("a08Duration").value);
+ if(!confirm(actionName==="start"?"Simulate communication loss for "+dur+" seconds on "+d.device_id+"? Use only an authorized mock exam. Existing restrictions are not released.":"Restore simulated communication on "+d.device_id+" now?"))return;
+ await action("/api/a08/test",{device_id:d.device_id,action:actionName,duration:dur,confirmed:true},r=>r.message)
+}
+function renderSessions(){
+ const body=$("sessionList");body.replaceChildren();const groups=new Map();
+ for(const r of state.sessions){if(!groups.has(r.exam_id))groups.set(r.exam_id,[]);groups.get(r.exam_id).push(r)}
+ for(const [id,rows] of groups){
+ const active=rows.some(r=>r.state==="ACTIVE"),usb=rows.filter(r=>r.phase==="RELEASED").length;
+ const bt=rows.filter(r=>state.devices.some(d=>d.device_id===r.device_id&&d.bluetooth?.exam_id===id&&d.bluetooth?.phase==="RELEASED"&&d.bluetooth?.health==="ACKNOWLEDGED")).length;
+ const lan=rows.filter(r=>state.devices.some(d=>d.device_id===r.device_id&&d.lan?.exam_id===id&&d.lan?.phase==="RELEASED"&&d.lan?.health==="ACKNOWLEDGED")).length;
+ const act=el("div");if(active){const b=el("button","danger","End exam");b.disabled=busy;b.onclick=()=>endExam(id,rows.length);act.append(b)}else act.textContent=usb===rows.length&&bt===rows.length&&lan===rows.length?"Complete":"Awaiting agents";
+ const tr=el("tr");tr.append(cell(el("span","mono session-text",id)),cell(status(active?"ACTIVE":"ENDED",active?"blue":"neutral")),cell(rows.length),cell(usb+"/"+rows.length),cell(bt+"/"+rows.length),cell(lan+"/"+rows.length),cell(act));body.append(tr)}
+ if(!groups.size)empty(body,7,"No examination sessions.");
+}
+function renderEvents(){const ids=[...new Set([...state.devices.map(d=>d.device_id),...state.events.map(e=>e.device_id)])];opt($("eventDevice"),[["All computers",""],...ids.map(d=>[d,d])],$("eventDevice").value);filterEvents()}
+function filterEvents(){const body=$("eventsBody");body.replaceChildren();const q=$("eventSearch").value.trim().toLowerCase(),id=$("eventDevice").value;const rows=state.events.filter(e=>(!id||id===e.device_id)&&(!q||[e.device_id,e.peripheral,e.event_type,e.decision].some(v=>String(v).toLowerCase().includes(q))));for(const e of rows){const tr=el("tr");tr.append(cell(sub(dateText(e.occurred_at),"Received: "+dateText(e.received_at))),cell(el("span","mono",e.device_id)),cell(sub(e.peripheral,e.event_type)),cell(e.decision.replaceAll("_"," ")),cell(e.enforcement==="CONFIGURED_UNVERIFIED"?"Configured · verify":"Not verified"));body.append(tr)}if(!rows.length)empty(body,5,"No matching USB events.")}
+function render(){const active=state.devices.filter(d=>d.exam?.state==="ACTIVE");$("registered").textContent=state.devices.length;$("online").textContent=state.devices.filter(d=>d.connection==="ONLINE").length;$("active").textContent=new Set(state.sessions.filter(s=>s.state==="ACTIVE").map(s=>s.exam_id)).size;$("btAck").textContent=active.filter(d=>d.bluetooth?.mode==="BLOCKED"&&d.bluetooth?.health==="ACKNOWLEDGED").length;$("btReview").textContent=active.filter(d=>d.bluetooth?.health!=="ACKNOWLEDGED").length;$("globalNote").hidden=state.registry_exists&&state.catalog_exists;$("globalNote").textContent="Device registry or subject catalog is missing. Run from the configured teacher account.";$("lanAck").textContent=active.filter(d=>d.lan?.phase==="CONFIGURED"&&d.lan?.health==="ACKNOWLEDGED").length;$("lanReview").textContent=active.filter(d=>d.lan?.phase!=="CONFIGURED"||d.lan?.health!=="ACKNOWLEDGED").length;renderProfiles();renderDevices();renderBtSessions();renderBt();renderLanSessions();renderLan();renderLanAudit();renderA08();renderSessions();renderAudit();renderEvents();renderInventory()}
+function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{try{state=await api("/api/state");loaded=true;$("live").textContent="● Local database connected";$("live").className="ok";$("lastRefresh").textContent="Updated "+dateText(state.time);render()}catch(e){loaded=false;$("live").textContent="● Dashboard unavailable";$("live").className="bad";$("lastRefresh").textContent=e.message;updateButtons()}finally{refreshPromise=null}})();return refreshPromise}
+async function action(path,data,message){if(busy||!loaded)return;busy=true;updateButtons();try{if(refreshPromise)await refreshPromise;const r=await api(path,data);toast(message(r));await refresh()}catch(e){toast(e.message,true)}finally{busy=false;renderDevices();renderBt();renderLan();renderA08();renderSessions();updateButtons()}}
+async function startExam(){const p=profile();const targets=[...selected];if(!p||!targets.length)return;if(!confirm("Start "+p.subject+" on "+targets.length+" selected computer(s)? Requests USB, Bluetooth and LAN restrictions. Closed/restricted mode may disconnect internet on the student PC. Test on a dedicated or local-only PC and confirm the teacher connection."))return;await action("/api/start",{profile_id:p.id,mode:$("mode").value,devices:targets},r=>"Exam queued: "+r.exam_id)}
+async function endExam(id,count){if(confirm("End exam for "+count+" computer(s)? Wait for USB, Bluetooth and LAN release reports."))await action("/api/end",{exam_id:id},r=>r.message)}
+async function changeAuthorization(d){const revoke=d.status==="authorized";if(confirm(revoke?"Revoke "+d.device_id+"? This blocks new commands including release. Reauthorize before ending the exam.":"Authorize "+d.device_id+"?"))await action("/api/authorization",{device_id:d.device_id,status:revoke?"revoked":"authorized"},r=>r.message)}
+async function sendBt(actionName){
+ const targets=[...btSelected],session=$("btSession").value,duration=Number($("duration").value);
+ if(!targets.length||!session)return;
+ const prompt=actionName==="block"?"Block Bluetooth on "+targets.length+" computer(s)?":actionName==="prepare"?"Open a "+duration+"-second pairing window on "+targets.length+" computer(s)? Bluetooth transfers may be possible during this supervised window.":"Open general Bluetooth for "+duration+" seconds on "+targets.length+" computer(s)? This is not selective isolation.";
+ if(!confirm(prompt))return;
+ await action("/api/bluetooth",{exam_id:session,devices:targets,action:actionName,duration,confirmed:true},r=>r.updated+" permission(s) queued: "+r.mode+". Await agent reports.");
+}
+async function challenge(){
+ const d=focused();if(!d||!$("peripheral").value)return;
+ if(!confirm("Run the "+$("kind").value+" challenge on "+d.device_id+"? Ensure the student can see the popup and no other Bluetooth device is connected."))return;
+ await action("/api/bluetooth",{exam_id:$("btSession").value,devices:[d.device_id],action:"challenge",kind:$("kind").value,target:$("peripheral").value,confirmed:true},r=>r.message);
+}
+async function approve(){
+ const d=focused(),r=d?.bluetooth?.result;if(!r||!validPass(d.bluetooth))return;
+ if(!confirm("Allow monitored access to "+r.address+" on "+d.device_id+" for "+$("approvalDuration").value+" seconds? This is not a security-grade Bluetooth allowlist."))return;
+ await action("/api/bluetooth",{exam_id:$("btSession").value,devices:[d.device_id],action:"approve",request_id:r.request_id,duration:Number($("approvalDuration").value),confirmed:true},r=>r.message);
+}
+const tests=[
+"Baseline: test USB reads/writes before exam","Teacher starts targeted exam and USB agent acknowledges","USB reads denied","USB writes denied","Approved wired keyboard and mouse still work","Internal SSD and approved network still work","USB connected before exam restricted","New USB insertion creates event","Removing USB creates event","Untargeted computer unaffected","Server stopped: USB restriction retained","Offline USB event delivered after reconnection","USB agent restart retains policy","Dedicated PC reboot retains USB restriction","Revoked test PC rejected; reauthorized before release","End exam receives USB release","Original USB access restored",
+"Bluetooth automatically blocks on exam start","Temporary pairing window works","Bulk permissions target only selected exam computers","Block command removes Bluetooth access","Mouse challenge ignores touchpad / wrong-device input", "Keyboard challenge ignores built-in keyboard", "Earbuds challenge routes to selected endpoint", "Passed challenge can be approved from dashboard", "Temporary permission expires and re-blocks", "Unexpected connected device re-blocks", "LAN and USB inventory is current","USB protection stays active during Bluetooth exception","Bluetooth server loss re-blocks on next failed poll","Bluetooth release is acknowledged and original state restored","Agent readback and command revision appear in console"
+,
+"LAN baseline: teacher and controlled peer reachable before exam","Closed-book: teacher stays connected while controlled peer and internet become unreachable","Restricted mode: explicit trusted IP reachable; other controlled peer blocked","Open internet: public test destination available when DNS configured, local peer blocked","LAN network switch reported; local peer ranges recalculated","LAN rule drift repaired or explicit error shown","LAN remains restricted when teacher temporarily offline","End exam: LAN RELEASED and baseline network access restored"
+,
+"A08: authenticated heartbeat received before exam","A08: timed mock outage detected after heartbeat timeout","A08: actual USB/closed-book network checks remain restricted during simulated outage","A08: latest policy revision requested during dropout is applied only after authenticated reconnect","A08: resume contact and receive fresh USB, Bluetooth and LAN reports","A08: end exam while offline; pending release occurs after reconnect"
+];
+let results={};try{results=JSON.parse(localStorage.getItem("aegis-lan-v1-tests")||"{}")||{}}catch(e){}
+function testProgress(){const pass=tests.filter((_,i)=>results[i]==="pass").length,fail=tests.filter((_,i)=>results[i]==="fail").length;$("testProgress").textContent=(pass+fail)+"/"+tests.length+" tested";$("testTotals").textContent=pass+" pass · "+fail+" fail";$("progressBar").style.width=((pass+fail)/tests.length*100)+"%"}
+function drawTests(){const box=$("checklist");box.replaceChildren();tests.forEach((test,i)=>{const row=el("div","checkrow"),label=el("label","",test),select=el("select");select.id="test-"+i;label.htmlFor=select.id;opt(select,[["Not tested",""],["Pass","pass"],["Fail","fail"]],results[i]||"");select.onchange=()=>{results[i]=select.value;try{localStorage.setItem("aegis-lan-v1-tests",JSON.stringify(results))}catch(e){}testProgress()};row.append(label,select);box.append(row)});testProgress()}
+function exportTests(){const data={exported_at:new Date().toISOString(),note:"Manual observations, not automatic tests.",tests:tests.map((test,i)=>({test,result:results[i]||"not tested"})),latest_exam_sessions:state.sessions};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=el("a");a.href=url;a.download="aegis-classic-test-results.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!=="page-"+b.dataset.page)});
+$("lanSession").onchange=()=>{lanSessionChosen=true;lanSelected.clear();lanFocused=null;renderLan()};$("lanSearch").oninput=renderLan;$("lanAll").onclick=()=>{lanSelected=new Set(lanActive().filter(d=>d.status==="authorized").map(d=>d.device_id));renderLan()};$("lanNone").onclick=()=>{lanSelected.clear();renderLan()};$("lanMode").onchange=updateLanButtons;$("lanApply").onclick=applyLan;$("lanAuditSearch").oninput=renderLanAudit;
+$("a08Search").oninput=renderA08;$("a08AuditSearch").oninput=renderA08Audit;$("a08Start").onclick=()=>a08Test("start");$("a08Stop").onclick=()=>a08Test("stop");$("refresh").onclick=refresh;$("department").onchange=renderSubjects;$("subject").onchange=renderPolicy;$("start").onclick=startExam;$("deviceSearch").oninput=renderDevices;$("selectAvailable").onclick=()=>{selected=new Set(state.devices.filter(d=>eligible(d)&&d.connection==="ONLINE").map(d=>d.device_id));renderDevices()};$("clearSelection").onclick=()=>{selected.clear();renderDevices()};$("btSession").onchange=()=>{btSelected.clear();focusedDevice=null;renderBt()};$("btSearch").oninput=renderBt;$("btAll").onclick=()=>{btSelected=new Set(activeRows().filter(d=>d.status==="authorized").map(d=>d.device_id));renderBt()};$("btNone").onclick=()=>{btSelected.clear();renderBt()};$("btBlock").onclick=()=>sendBt("block");$("btAllow").onclick=()=>sendBt("open");$("btVerify").onclick=()=>sendBt("prepare");$("btChallenge").onclick=challenge;$("btApprove").onclick=approve;$("peripheral").onchange=updateButtons;$("inventorySearch").oninput=renderInventory;$("auditSearch").oninput=renderAudit;$("auditAll").onclick=()=>{$("auditSearch").value="";renderAudit()};$("eventDevice").onchange=filterEvents;$("eventSearch").oninput=filterEvents;$("export").onclick=exportTests;$("resetTests").onclick=()=>{if(confirm("Reset all manual results?")){results={};try{localStorage.removeItem("aegis-lan-v1-tests")}catch(e){}drawTests()}};
+drawTests();updateButtons();refresh();setInterval(refresh,3000);
 </script>
 </body>
 </html>

@@ -9,6 +9,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .store import Store
 from .protocol import validate_policy
+from aegis_integrated.store import IntegratedStore
+from aegis_lan.store import LanStore
+from aegis_reconnect.store import ReconnectStore
 
 MODES = ("closed-book", "restricted-internet", "open-internet")
 
@@ -16,6 +19,9 @@ class Dashboard:
     def __init__(self, data):
         self.data = Path(data)
         self.store = Store(self.data / "usb_v2_server.db")
+        self.integrated = IntegratedStore(self.store.path)
+        self.lan = LanStore(self.store.path)
+        self.reconnect = ReconnectStore(self.store.path)
 
     def rows(self, name, sql, args=()):
         path = self.data / name
@@ -52,16 +58,26 @@ class Dashboard:
                 raise
             stamps = {}
         reports = {r["device_id"]:r for r in self.store.status()}
+        bt, audit = self.integrated.snapshot([r["device_id"] for r in registered])
+        lan,lan_audit = self.lan.snapshot([r["device_id"] for r in registered])
+        a08, recovery_audit=self.reconnect.snapshot([r["device_id"] for r in registered])
         now = time.time()
         result = []
         for r in registered:
             stamp = stamps.get(r["device_id"])
             age = max(0,int(now-stamp)) if isinstance(stamp,(int,float)) else None
             connection = "REVOKED" if r["status"]!="authorized" else "NEVER CONNECTED" if age is None else "OFFLINE" if age>20 else "ONLINE"
+            rec=a08.get(r["device_id"])
+            if rec and r["status"]!="authorized":
+                rec={**rec,"state":"REVOKED","sync":"UNKNOWN",
+                     "modules":{k:{**v,"status":"UNKNOWN_OFFLINE"} for k,v in rec["modules"].items()}}
+            if r["status"]=="authorized" and rec and rec["state"]!="NOT_SEEN":
+                connection="ONLINE" if rec["state"]=="AUTHENTICATED" else "OFFLINE"
+                age=rec["age"]
             result.append({**r,"connection":connection,"last_seen_age":age,
-                           "exam":reports.get(r["device_id"])})
+                           "exam":reports.get(r["device_id"]), "bluetooth":bt.get(r["device_id"]), "lan":lan.get(r["device_id"]), "a08":rec})
         return {"devices":result,"profiles":self.profiles(),"sessions":self.store.status(),
-                "events":self.store.events(150),"time":now,
+                "events":self.store.events(150),"bluetooth_audit":audit,"lan_audit":lan_audit,"recovery_audit":recovery_audit,"time":now,
                 "registry_exists":(self.data/"devices.db").exists(),
                 "catalog_exists":(self.data/"policies.db").exists()}
 
@@ -71,7 +87,7 @@ class Dashboard:
         devices = data.get("devices")
         if type(profile_id) is not int or mode not in MODES:
             raise ValueError("Select a valid subject and mode.")
-        if not isinstance(devices,list) or not devices or len(devices)>200 or any(not isinstance(d,str) for d in devices):
+        if not isinstance(devices,list) or not devices or len(devices)>400 or any(not isinstance(d,str) for d in devices):
             raise ValueError("Select registered devices.")
         profile = next((p for p in self.profiles() if p["id"]==profile_id),None)
         if not profile:
@@ -79,6 +95,18 @@ class Dashboard:
         known = {r["device_id"] for r in self.rows("devices.db","SELECT device_id FROM devices WHERE status='authorized'")}
         if set(devices)-known:
             raise ValueError("A selected device is missing or revoked.")
+        bt, _ = self.integrated.snapshot(devices)
+        lan,_ = self.lan.snapshot(devices)
+        for device in set(devices):
+            network=lan.get(device)
+            if not network or network["health"]!="ACKNOWLEDGED" or network["report_age"] is None or network["report_age"]>60 or network["phase"] not in ("IDLE","RELEASED") or network["inventory"].get("firewall_ready") is not True:
+                raise ValueError(f"{device}: wait for a fresh LAN idle/release report with the firewall ready before starting.")
+            old = bt.get(device)
+            if not old or old["report_age"] is None or old["report_age"]>45 or old["health"]!="ACKNOWLEDGED":
+                raise ValueError(f"{device}: wait for a current integrated agent report before starting.")
+            if old and old["mode"] == "ENDED" and (
+                    old["health"] != "ACKNOWLEDGED" or old["phase"] != "RELEASED"):
+                raise ValueError(f"{device}: wait for Bluetooth release acknowledgement before starting another exam")
         policy = validate_policy({"department":profile["department"],"subject":profile["subject"],
                    "exam_mode":mode,"unauthorized_storage":"blocked",
                    "approved_equipment_only":profile["permissions"],
@@ -88,6 +116,48 @@ class Dashboard:
     def end(self,data):
         self.store.end(data.get("exam_id"))
         return {"message":"Release requested. Wait for acknowledgements."}
+
+    def bluetooth_permission(self,data):
+        devices = data.get("devices")
+        action = data.get("action")
+        if (not isinstance(devices,list) or not 1 <= len(devices) <= 400
+                or any(not isinstance(d,str) or not 1 <= len(d) <= 200 for d in devices)):
+            raise ValueError("Select 1–400 computers in one active exam.")
+        if action not in ("block","prepare","open","challenge","approve"):
+            raise ValueError("Unsupported Bluetooth action.")
+        if action != "block" and data.get("confirmed") is not True:
+            raise ValueError("Explicit confirmation required for Bluetooth access.")
+        known = {r["device_id"] for r in self.rows("devices.db",
+                 "SELECT device_id FROM devices WHERE status='authorized'")}
+        if set(devices)-known:
+            raise ValueError("A selected computer is missing or revoked.")
+        session=data.get("exam_id")
+        if action in ("block","prepare","open"):
+            return self.integrated.bulk(session,devices,{"block":"BLOCKED","prepare":"WINDOW","open":"OPEN"}[action],data.get("duration",60))
+        if len(devices)!=1:
+            raise ValueError("Choose one computer for device verification.")
+        if action=="challenge":
+            return self.integrated.request(session,devices[0],data.get("kind"),data.get("target"))
+        return self.integrated.approve(session,devices[0],data.get("request_id"),data.get("duration",120))
+
+    def lan_permission(self,data):
+        devices=data.get("devices")
+        if (not isinstance(devices,list) or not 1<=len(devices)<=400
+                or any(not isinstance(x,str) or not 1<=len(x)<=200 for x in devices)):
+            raise ValueError("Select 1–400 registered computers in one active exam.")
+        if data.get("confirmed") is not True:
+            raise ValueError("Confirm the network policy change.")
+        known={r["device_id"] for r in self.rows("devices.db","SELECT device_id FROM devices WHERE status='authorized'")}
+        if set(devices)-known:raise ValueError("Missing or revoked computer.")
+        return self.lan.bulk(data.get("exam_id"),devices,data.get("mode"),data.get("trusted",[]))
+
+    def reconnect_test(self,data):
+        device=data.get("device_id")
+        if not isinstance(device,str) or not device or data.get("confirmed") is not True:
+            raise ValueError("Confirm an authorized mock-exam test on one computer.")
+        known={r["device_id"] for r in self.rows("devices.db","SELECT device_id FROM devices WHERE status='authorized'")}
+        if device not in known:raise ValueError("Computer missing or revoked.")
+        return self.reconnect.test(device,data.get("action"),data.get("duration",45))
 
     def authorization(self,data):
         device,status=data.get("device_id"),data.get("status")
@@ -155,13 +225,14 @@ def make_handler(dashboard, host, token, html):
             if not self.authorized(True):
                 return
             actions={"/api/start":dashboard.start,"/api/end":dashboard.end,
-                     "/api/authorization":dashboard.authorization}
+                     "/api/authorization":dashboard.authorization,
+                     "/api/bluetooth":dashboard.bluetooth_permission,"/api/lan":dashboard.lan_permission,"/api/a08/test":dashboard.reconnect_test}
             if self.path not in actions:
                 self.send_json(404,{"error":"Not found"})
                 return
             try:
                 length=int(self.headers.get("Content-Length",0))
-                if not 0<length<=20000:
+                if not 0<length<=100000:
                     raise ValueError("Invalid request length.")
                 data=json.loads(self.rfile.read(length))
                 if not isinstance(data,dict):
@@ -183,7 +254,7 @@ def main():
     dashboard=Dashboard(Path.home()/"aegis-pki")
     server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(dashboard,f"127.0.0.1:{args.port}",token,html))
     print(f"AEGIS teacher test dashboard: http://127.0.0.1:{args.port}",flush=True)
-    print("Keep your existing USB v2 server and Windows student agent running separately.",flush=True)
+    print("Keep the integrated student launcher and authenticated teacher server running.",flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

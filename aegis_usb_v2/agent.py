@@ -14,6 +14,7 @@ from pathlib import Path
 from contextlib import closing
 from .lifecycle import Lifecycle
 from .windows import WindowsAdapter
+from .transport import route_ip, server_parts, routed_post
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -40,20 +41,26 @@ class Outbox:
             db.commit()
 
 class Client:
-    def __init__(self, server, pki, device):
+    def __init__(self, server, pki, device, connect_ip=None):
         if not server.startswith("https://"):
             raise ValueError("HTTPS required")
         self.server = server.rstrip("/")
+        server_parts(self.server)
+        self.connect_ip = route_ip(connect_ip) if connect_ip is not None else None
         self.device = device
         self.context = ssl.create_default_context(cafile=str(pki/"ca.crt"))
         self.context.minimum_version = ssl.TLSVersion.TLSv1_2
         self.context.load_cert_chain(str(pki/"device.crt"),str(pki/"device.key"))
 
     def post(self,path,data):
-        request = urllib.request.Request(self.server+path,data=json.dumps(data).encode(),
-                                         headers={"Content-Type":"application/json"},method="POST")
-        with urllib.request.urlopen(request,context=self.context,timeout=4) as response:
-            result = json.loads(response.read())
+        body = json.dumps(data).encode()
+        if self.connect_ip is not None:
+            result = json.loads(routed_post(self.server,self.connect_ip,self.context,path,body))
+        else:
+            request = urllib.request.Request(self.server+path,data=body,
+                                             headers={"Content-Type":"application/json"},method="POST")
+            with urllib.request.urlopen(request,context=self.context,timeout=4) as response:
+                result = json.loads(response.read())
         if result.get("device_id") != self.device:
             raise RuntimeError("Unexpected authenticated device identity")
         return result
@@ -61,6 +68,7 @@ class Client:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server",default="https://192.168.112.1:8000")
+    parser.add_argument("--connect-ip",help="Explicit teacher transport IP; TLS still verifies --server identity.")
     parser.add_argument("--device",default="LAB-PC-WIN-001")
     parser.add_argument("--pki",type=Path,default=Path.home()/"aegis-pki"/"windows-student")
     parser.add_argument("--data",type=Path,default=Path.home()/"aegis-pki"/"usb-v2-client")
@@ -76,7 +84,7 @@ def main():
     adapter=WindowsAdapter()
     lifecycle=Lifecycle(args.data,adapter)
     outbox=Outbox(args.data/"outbox.db")
-    client=Client(args.server,args.pki,args.device)
+    client=Client(args.server,args.pki,args.device,args.connect_ip)
     previous={}
     previous_exam=None
     last_log=None

@@ -37,3 +37,17 @@ __pycache__/
 *.pyc
 .venv/
 *.zip
+
+__pycache__/
+*.pyc
+.venv/
+.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+aegis-pki/
